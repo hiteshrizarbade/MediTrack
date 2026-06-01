@@ -1,0 +1,38 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Node
+node_modules/
+
+# Environment Variables
+.env
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Build
+dist/
+build/
+
+# AutoGluon Models
+AutogluonModels/
+
+# Model files
+*.pkl
+*.joblib
+*.cbm
+
+# Temporary
+temp/
+cache/

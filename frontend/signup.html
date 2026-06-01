@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediTrack Sign up</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <!-- Medical Icons Animation Container -->
+    <div class="medical-bg-animation" id="medicalAnimation"></div>
+</head>
+<body>
+    <div class="container">
+        <div class="left-panel">
+            <div class="logo-section">
+                <div class="logo">
+                    <span>M+</span>
+                </div>
+                <div class="app-name">MediTrack</div>
+            </div>
+            <div class="welcome-section">
+                <h1 class="welcome-title">Welcome Back!</h1>
+                <p class="signup-prompt">Already have an account?</p>
+                <a href="login.html" class="signup-btn">Login</a>
+            </div>
+        </div>
+        <div class="right-panel">
+            <h2 class="login-title">Sign up</h2>
+            <form id="signup-form">
+                <div class="input-group">
+                    <input type="text" id="signup-name" placeholder=" " required>
+                    <label for="signup-name">Full Name</label>
+                    <i class="fas fa-user icon"></i>
+                </div>
+                <div class="input-group">
+                    <input type="email" id="signup-email" placeholder=" " required>
+                    <label for="signup-email">Email</label>
+                    <i class="fas fa-envelope icon"></i>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="signup-password" placeholder=" " required>
+                    <label for="signup-password">Password</label>
+                    <i class="fas fa-lock icon"></i>
+                </div>
+                <button type="submit" class="login-btn">Sign up</button>
+            </form>
+        </div>
+    </div>
+    <script src="script.js"></script>
+    <script>
+        // Medical icons for the background animation
+        document.addEventListener('DOMContentLoaded', function() {
+            const medicalIcons = ['f0f1', 'f0fa', 'f0f8', 'f469', 'f47f', 'f0e9', 'f0f9', 'f0f0'];
+            const colors = ['#4a90e2', '#6a4c93', '#3b5998', '#2ecc71', '#e74c3c', '#f39c12', '#1abc9c', '#9b59b6'];
+            const container = document.getElementById('medicalAnimation');
+            
+            function createIcon() {
+                const icon = document.createElement('div');
+                icon.className = 'medical-icon';
+                icon.innerHTML = `<i class="fas"></i>`;
+                
+                // Randomly select an icon and color
+                const randomIcon = String.fromCharCode('0x' + medicalIcons[Math.floor(Math.random() * medicalIcons.length)]);
+                const randomColor = colors[Math.floor(Math.random() * colors.length)];
+                
+                // Set initial position and styles
+                const size = Math.random() * 30 + 10; // Random size between 10 and 40px
+                icon.style.left = Math.random() * 100 + 'vw';
+                icon.style.fontSize = size + 'px';
+                icon.style.color = randomColor;
+                icon.style.animationDuration = (Math.random() * 20 + 10) + 's';
+                icon.style.animationDelay = (Math.random() * 5) + 's';
+                icon.querySelector('i').style.fontFamily = 'Font Awesome 5 Free';
+                icon.querySelector('i').textContent = randomIcon;
+                
+                container.appendChild(icon);
+                
+                // Remove icon after animation completes
+                setTimeout(() => {
+                    icon.remove();
+                }, 25000);
+            }
+            
+            // Create initial icons
+            for (let i = 0; i < 15; i++) {
+                setTimeout(createIcon, i * 800);
+            }
+            
+            // Continue creating new icons
+            setInterval(createIcon, 1500);
+        });
+    </script>
+</body>
+</html>

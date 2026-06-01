@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediTrack Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <div class="sidebar">
+            <div class="logo-section">
+                <div class="logo">
+                    <span>M</span>
+                </div>
+                <span class="app-name">MediTrack</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item" id="about-us-nav-item">
+                    <a href="#" class="nav-link" id="about-us-link">
+                        <span>About Us</span>
+                    </a>
+                </li>
+                <li class="nav-item active" id="dashboard-nav-item">
+                    <a href="#" class="nav-link" id="dashboard-link">
+                        <i class="fas fa-chart-line nav-icon"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="main-content">
+            <header class="header">
+                <div class="greeting">
+                    <span id="greeting-text">Good Morning</span>, <span id="user-name">Hello User!</span> 👋
+                </div>
+                <div class="user-profile" id="user-profile-dropdown">
+                    <div class="profile-icon">U</div>
+                    <div class="profile-info">
+                        <span class="profile-name">User Name</span>
+                        <span class="profile-role">BioTechnician</span>
+                    </div>
+                    <div class="dropdown-menu">
+                        <a href="change_password.html" class="dropdown-item">Change Password</a>
+                        <a href="#" id="logout-btn" class="dropdown-item">Logout</a>
+                    </div>
+                </div>
+            </header>
+
+            <div class="dashboard-area" id="dashboard-main-content">
+                <div class="chart-container">
+                    <div class="chart-box">
+                        <canvas id="pieChart1"></canvas>
+                    </div>
+                    <div class="chart-box">
+                        <canvas id="pieChart2"></canvas>
+                    </div>
+                </div>
+                <div class="data-box" id="equipment-details-section">
+                    <div class="data-box-header">
+                        <h2>Equipment Details</h2>
+                        <div class="actions">
+                            <button id="add-equipment-btn" class="action-btn add-btn"><i class="fas fa-plus"></i></button>
+                            <button class="action-btn delete-btn" id="delete-row-btn"><i class="fas fa-trash-alt"></i></button>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Equipment Name</th>
+                                    <th>Department</th>
+                                    <th>Equipment Id</th>
+                            
+                                    <th>Last Maintenance Date</th>
+                                   
+                                    <th>Next Maintenance Date</th>
+                                    <th>Our Prediction</th>
+                                    <th>Explainable AI</th>
+                                    <th>Equipment Image</th>
+                                </tr>
+                            </thead>
+                            <tbody id="equipment-table-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <div class="data-box" id="add-equipment-section" style="display: none;">
+                    <div class="data-box-header">
+                        <h2>Add Equipment</h2>
+                    </div>
+                    <form id="add-equipment-form">
+                        <div class="form-group">
+                            <label for="equipment-name">Equipment Name</label>
+                            <input type="text" id="equipment-name" placeholder="Select or type..." list="equipment-names" required>
+                            <datalist id="equipment-names"></datalist>
+                        </div>
+                
+                        <div class="form-group">
+                            <label for="department">Department</label>
+                            <select id="department" required>
+                                <option value="" disabled selected>Select Department</option>
+                                <option value="Cardiology">Cardiology</option>
+                                <option value="Neurology">Neurology</option>
+                                <option value="Pediatrics">Pediatrics</option>
+                                <option value="Orthopedics">Orthopedics</option>
+                                <option value="Oncology">Oncology</option>
+                                <option value="Radiology">Radiology</option>
+                                <option value="General Ward">General Ward</option>
+                                <option value="Intensive Care Unit (ICU)">Intensive Care Unit (ICU)</option>
+                                <option value="Emergency">Emergency</option>
+                                <option value="General Surgery">General Surgery</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="equipment-id">Equipment Id</label>
+                            <input type="text" id="equipment-id" placeholder="Enter unique ID..." required>
+                        </div>
+                
+                        <div class="form-group">
+                            <label for="last-maintenance-date">Last Maintenance Date</label>
+                            <input type="date" id="last-maintenance-date" required>
+                        </div>
+                
+                        <button type="submit" class="submit-btn">Add Equipment</button>
+                    </form>
+                </div>
+                
+            </div>
+
+            <div id="about-us-content" class="about-us-content hidden">
+                <div class="about-us-info-box">
+                    <h2 class="about-us-title">Our Mission</h2>
+                    <p class="about-us-paragraph">
+                        Welcome to MediTrack, your dedicated solution for efficient medical equipment management. We strive to empower bio-technicians and hospital staff by providing a comprehensive, easy-to-use platform that streamlines the process of tracking equipment details, maintenance schedules, and utilization data. Our mission is to enhance operational efficiency, reduce downtime, and ensure patient safety by keeping critical medical devices in optimal condition. Through innovative technology and user-centric design, MediTrack delivers real-time insights and predictive analytics to help you make informed decisions. We believe that with the right tools, you can focus on what matters most: providing excellent healthcare services.
+                    </p>
+                </div>
+                <div class="profile-cards-container">
+                    <div class="profile-card">
+                        <img src="Siddhi.jpg" alt="Siddhi Sharma" class="profile-image">
+                        <h3 class="profile-name-about">Siddhi Sharma</h3>
+                        <p class="profile-info-about">Data Analyst</p>
+                        <p class="profile-bio">G.H. Raisoni College of Engineering(GHRCE), Nagpur</p>
+                    </div>
+                    <div class="profile-card">
+                        <img src="Hiteshri.jpg" alt="Hiteshri Zarbade" class="profile-image">
+                        <h3 class="profile-name-about">Hiteshri Zarbade</h3>
+                        <p class="profile-info-about">Software Developer</p>
+                        <p class="profile-bio">G.H. Raisoni College of Engineering(GHRCE), Nagpur</p>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

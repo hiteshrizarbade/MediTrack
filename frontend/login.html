@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediTrack Login</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+    <!-- Styles for the Heartbeat/ECG Line Animation -->
+    <style>
+        .left-panel {
+            position: relative; /* Needed to position the heartbeat container */
+            overflow: hidden;
+        }
+
+        .heartbeat-container {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            height: 60px;
+            filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.5));
+        }
+
+        .heartbeat-path {
+            stroke: rgba(255, 255, 255, 0.6);
+            stroke-width: 2;
+            fill-opacity: 0;
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: draw-heartbeat 4s linear infinite;
+        }
+
+        @keyframes draw-heartbeat {
+            0% { stroke-dashoffset: 1000; }
+            40% { stroke-dashoffset: 0; }
+            80% { stroke-dashoffset: 0; }
+            100% { stroke-dashoffset: -1000; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="left-panel">
+            <div class="logo-section">
+                <div class="logo">
+                    <span>M+</span>
+                </div>
+                <div class="app-name">MediTrack</div>
+            </div>
+            <div class="welcome-section">
+                <h1 class="welcome-title">Hello, Welcome!</h1>
+                <p class="signup-prompt">Don't have an account?</p>
+                <a href="signup.html" class="signup-btn">Sign up</a>
+            </div>
+
+            <!-- HTML for the Heartbeat/ECG Line -->
+            <div class="heartbeat-container">
+                <svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 125 30" xml:space="preserve">
+                    <path class="heartbeat-path" d="M0,15 L10,15 L15,10 L20,20 L25,15 L35,15 L40,10 L45,20 L50,15 L125,15"/>
+                </svg>
+            </div>
+        </div>
+        <div class="right-panel">
+            <h2 class="login-title">Login</h2>
+            <form id="login-form">
+                <div class="input-group">
+                    <input type="text" id="login-email" placeholder=" " required>
+                    <label for="login-email">Email</label>
+                    <i class="fas fa-user icon"></i>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="login-password" placeholder=" " required>
+                    <label for="login-password">Password</label>
+                    <i class="fas fa-lock icon"></i>
+                </div>
+                <div class="forgot-password">
+                    <a href="#" id="forgot-password-link">Forgot password?</a>
+                </div>
+                <button type="submit" class="login-btn">Login</button>
+            </form>
+        </div>
+    </div>
+    <script src="script.js"></script>
+    <!-- Medical Icons Animation Container -->
+    <div class="medical-bg-animation" id="medicalAnimation"></div>
+    <script>
+        // Medical icons for the background animation
+        document.addEventListener('DOMContentLoaded', function() {
+            const medicalIcons = ['f0f1', 'f0fa', 'f0f8', 'f469', 'f47f', 'f0e9', 'f0f9', 'f0f0'];
+            const colors = ['#4a90e2', '#6a4c93', '#3b5998', '#2ecc71', '#e74c3c', '#f39c12', '#1abc9c', '#9b59b6'];
+            const container = document.getElementById('medicalAnimation');
+            
+            function createIcon() {
+                const icon = document.createElement('div');
+                icon.className = 'medical-icon';
+                icon.innerHTML = `<i class="fas"></i>`;
+                
+                // Randomly select an icon and color
+                const randomIcon = String.fromCharCode('0x' + medicalIcons[Math.floor(Math.random() * medicalIcons.length)]);
+                const randomColor = colors[Math.floor(Math.random() * colors.length)];
+                
+                // Set initial position and styles
+                const size = Math.random() * 30 + 10; // Random size between 10 and 40px
+                icon.style.left = Math.random() * 100 + 'vw';
+                icon.style.fontSize = size + 'px';
+                icon.style.color = randomColor;
+                icon.style.animationDuration = (Math.random() * 20 + 10) + 's';
+                icon.style.animationDelay = (Math.random() * 5) + 's';
+                icon.querySelector('i').style.fontFamily = 'Font Awesome 5 Free';
+                icon.querySelector('i').textContent = randomIcon;
+                
+                container.appendChild(icon);
+                
+                // Remove icon after animation completes
+                setTimeout(() => {
+                    icon.remove();
+                }, 25000);
+            }
+            
+            // Create initial icons
+            for (let i = 0; i < 15; i++) {
+                setTimeout(createIcon, i * 800);
+            }
+            
+            // Continue creating new icons
+            setInterval(createIcon, 1500);
+        });
+    </script>
+</body>
+</html>

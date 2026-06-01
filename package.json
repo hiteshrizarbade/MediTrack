@@ -1,0 +1,20 @@
+{
+  "name": "meditrack",
+  "version": "1.0.0",
+  "description": "AI-powered medical equipment lifecycle management",
+  "main": "backend.js",
+  "scripts": {
+  "start": "concurrently \"uvicorn backend.main:app --reload --port 8000\" \"node frontend/backend.js\""
+},
+
+"author": "Your Name",
+  "license": "ISC",
+  "dependencies": {
+    "concurrently": "^7.6.0",
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "nodemailer": "^6.9.5"
+  }
+}
+
+
